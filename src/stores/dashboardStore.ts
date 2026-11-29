@@ -180,7 +180,7 @@ export const useDashboardStore = create<DashboardStore>()(
     }),
     {
       name: 'charlotte-dashboard-storage',
-      version: 6,
+      version: 7,
       migrate: (persisted: unknown, fromVersion: number) => {
         if (fromVersion < 5 && persisted != null && typeof persisted === 'object') {
           const p = persisted as Record<string, unknown>;
@@ -190,11 +190,13 @@ export const useDashboardStore = create<DashboardStore>()(
             widgets: DEFAULT_WIDGET_CONFIGS,
           };
         }
-        if (fromVersion < 6 && persisted != null && typeof persisted === 'object') {
-          // The Flight Tracker widget was removed; drop it from saved widgets and layouts
+        if (fromVersion < 7 && persisted != null && typeof persisted === 'object') {
+          // The Flight Tracker and Stocks widgets were removed; drop them from saved widgets and layouts
           const p = persisted as { widgets?: { id: string; type: string }[]; layouts?: Layouts };
           const removedIds = new Set(
-            (p.widgets ?? []).filter(w => w.type === 'flight-tracker').map(w => w.id)
+            (p.widgets ?? [])
+              .filter(w => ['flight-tracker', 'stocks'].includes(w.type))
+              .map(w => w.id)
           );
           return {
             ...p,

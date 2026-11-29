@@ -39,16 +39,6 @@ export const queryKeys = {
   },
 
   /**
-   * Stock market queries
-   */
-  stock: {
-    profiles: () => ['stock', 'profiles'] as const,
-    profile: (symbol: string) => ['stock', 'profile', symbol] as const,
-    quotes: () => ['stock', 'quotes'] as const,
-    quote: (symbol: string) => ['stock', 'quote', symbol] as const,
-  },
-
-  /**
    * News queries
    */
   news: {
@@ -84,7 +74,6 @@ export const queryKeys = {
 export type QueryKeys = typeof queryKeys;
 export type AlertsKeys = QueryKeys['alerts'];
 export type WeatherKeys = QueryKeys['weather'];
-export type StockKeys = QueryKeys['stock'];
 export type NewsKeys = QueryKeys['news'];
 export type HereFlowKeys = QueryKeys['hereFlow'];
 export type CatsKeys = QueryKeys['cats'];
