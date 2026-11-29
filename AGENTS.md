@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Real-time Charlotte, NC dashboard (weather, traffic, alerts, stocks) built with React, TypeScript, and TanStack Query.
+Real-time Charlotte, NC dashboard (weather, traffic, alerts) built with React, TypeScript, and TanStack Query.
 
 ## About This File
 
