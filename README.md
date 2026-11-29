@@ -76,7 +76,7 @@ This mode uses Wrangler to run Cloudflare Pages Functions locally, which is requ
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22.12+
 - npm
 
 ### Available Scripts
