@@ -36,11 +36,35 @@ describe('dashboardStore persistence migration', () => {
     expect(layouts.xxs?.map(item => item.i)).toEqual(['alerts-1']);
   });
 
+  it.each([5, 6])('drops the removed stocks widget from version %i state', async version => {
+    const layoutItem = (i: string) => ({ i, x: 0, y: 0, w: 4, h: 4 });
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version,
+        state: {
+          hiddenAlertSources: [],
+          widgets: [
+            { id: 'news-1', type: 'news', title: 'News', visible: true },
+            { id: 'stocks-1', type: 'stocks', title: 'Stocks', visible: true },
+          ],
+          layouts: { lg: [layoutItem('news-1'), layoutItem('stocks-1')] },
+        },
+      })
+    );
+
+    await useDashboardStore.persist.rehydrate();
+
+    const { widgets, layouts } = useDashboardStore.getState();
+    expect(widgets.map(w => w.id)).toEqual(['news-1']);
+    expect(layouts.lg?.map(item => item.i)).toEqual(['news-1']);
+  });
+
   it('leaves current-version state untouched', async () => {
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
-        version: 6,
+        version: 7,
         state: {
           hiddenAlertSources: [],
           widgets: [{ id: 'news-1', type: 'news', title: 'News', visible: true }],

@@ -2,7 +2,7 @@
 
 **Real-time dashboard for Charlotte, NC metro area**
 
-Monitor weather, traffic alerts, transit, power outages, news, and markets — all in one place.
+Monitor weather, traffic alerts, transit, power outages, and news — all in one place.
 
 **Live:** [clt.watch](https://clt.watch)
 
@@ -32,7 +32,6 @@ Each widget is an independently updating panel on the dashboard. Widgets can be 
 | **Weather** | Current conditions, NWS alerts, forecast, radar map, air quality, and pollen |
 | **LYNX Transit** | Real-time vehicle positions on Blue and Gold Lines, service alerts |
 | **News** | Charlotte-area RSS news parsed and categorized by AI |
-| **Markets** | Real-time stock quotes for CLT-area public companies |
 
 ### Alert Sources
 
@@ -62,7 +61,7 @@ npm run dev
 # Open http://localhost:5173
 ```
 
-Most widgets work without API keys. Stocks, AI summaries, air quality, pollen, and some alert feeds require keys.
+Most widgets work without API keys. AI summaries, air quality, pollen, and some alert feeds require keys.
 
 **Option 2: Full development (with API functions)**
 
@@ -73,7 +72,7 @@ npm run dev:pages
 # Open http://localhost:8788
 ```
 
-This mode uses Wrangler to run Cloudflare Pages Functions locally, which is required for AI summaries, stock quotes, and any endpoint that needs API keys.
+This mode uses Wrangler to run Cloudflare Pages Functions locally, which is required for AI summaries and any endpoint that needs API keys.
 
 ### Prerequisites
 
@@ -132,7 +131,6 @@ Environment variables are never bundled into client-side code. They are only rea
 | `AI_PROVIDER` | AI provider: `openai` or `anthropic` | For AI summaries |
 | `OPENAI_API_KEY` | OpenAI API key | If `AI_PROVIDER=openai` |
 | `ANTHROPIC_API_KEY` | Anthropic API key | If `AI_PROVIDER=anthropic` |
-| `FINNHUB_API_KEY` | Stock quotes (Markets widget) | For Markets widget |
 | `RAPIDAPI_KEY` | CATS Twitter, CFD Twitter, CMS Twitter | For transit/alerts |
 | `HERE_API_KEY` | Real-time traffic flow | For HERE traffic alerts |
 | `GOOGLE_API_KEY` | Air quality and pollen data | For Weather widget extras |
@@ -147,7 +145,6 @@ Environment variables are never bundled into client-side code. They are only rea
 |---------|---------|-----------|---------|
 | OpenAI | AI alert/weather summaries | Yes (limited) | [platform.openai.com](https://platform.openai.com) |
 | Anthropic | AI alert/weather summaries | Yes (limited) | [console.anthropic.com](https://console.anthropic.com) |
-| Finnhub | Stock quotes | Yes | [finnhub.io](https://finnhub.io) |
 | RapidAPI | CATS/CFD/CMS Twitter | Varies | [rapidapi.com](https://rapidapi.com) |
 | HERE Technologies | Traffic flow data | Yes | [developer.here.com](https://developer.here.com) |
 | Google Cloud | Air quality + pollen | Yes (limited) | [console.cloud.google.com](https://console.cloud.google.com) |
@@ -242,7 +239,6 @@ MIT
 - Traffic: [NCDOT](https://ncdot.gov), [HERE Technologies](https://here.com)
 - Transit: [CATS](https://charlottenc.gov/cats), [Transitland](https://transit.land)
 - Power outages: [Duke Energy](https://duke-energy.com)
-- Market data: [Finnhub](https://finnhub.io)
 - Air quality / pollen: [Google](https://developers.google.com/maps/documentation/air-quality)
 - Icons: [Material Design Icons](https://fonts.google.com/icons)
 

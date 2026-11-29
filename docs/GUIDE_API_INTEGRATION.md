@@ -100,6 +100,5 @@ export async function fetchYourData(): Promise<YourData> {
 ## Existing Examples
 
 - `functions/api/duke-outages.ts` — Duke Energy (auth header)
-- `functions/api/finnhub-quote.ts` — Finnhub stocks (API key header)
 - `functions/api/cats-alerts.ts` — Transit.land (API key header)
 - `functions/api/summarize-alerts.ts` — AI summarization (OpenAI/Anthropic)

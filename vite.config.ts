@@ -1224,19 +1224,6 @@ export default defineConfig(({ mode }) => {
             });
           },
         },
-        '/proxy/finnhub': {
-          target: 'https://finnhub.io',
-          changeOrigin: true,
-          rewrite: path => path.replace(/^\/proxy\/finnhub/, ''),
-          configure: proxy => {
-            proxy.on('proxyReq', proxyReq => {
-              if (env.FINNHUB_API_KEY) {
-                proxyReq.setHeader('X-Finnhub-Token', env.FINNHUB_API_KEY);
-              }
-              proxyReq.setHeader('Accept', 'application/json');
-            });
-          },
-        },
         // HERE Traffic API proxy
         '/proxy/here': {
           target: 'https://data.traffic.hereapi.com',

@@ -28,7 +28,6 @@ test('renders default visible widgets in the grid', async ({ page }) => {
 
 test('does not show hidden-by-default widgets in the grid', async ({ page }) => {
   const grid = page.getByRole('main');
-  // Stocks and Weather are hidden by default
-  await expect(grid.getByText('Stocks', { exact: true })).not.toBeVisible();
+  // Weather is hidden by default
   await expect(grid.getByText('Weather', { exact: true })).not.toBeVisible();
 });

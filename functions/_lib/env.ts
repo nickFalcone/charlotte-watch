@@ -5,9 +5,6 @@
  * Settings > Environment variables
  */
 export interface Env {
-  // Finnhub stock data API
-  FINNHUB_API_KEY?: string;
-
   // Duke Energy outage API
   DUKE_OUTAGE_URL?: string;
   DUKE_OUTAGE_AUTH?: string;

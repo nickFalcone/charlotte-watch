@@ -7,7 +7,6 @@ const WeatherWidget = lazy(() =>
   import('./WeatherWidget').then(m => ({ default: m.WeatherWidget }))
 );
 const AlertsWidget = lazy(() => import('./AlertsWidget').then(m => ({ default: m.AlertsWidget })));
-const StockWidget = lazy(() => import('./StockWidget').then(m => ({ default: m.StockWidget })));
 const TransitWidget = lazy(() =>
   import('./TransitWidget').then(m => ({ default: m.TransitWidget }))
 );
@@ -30,15 +29,6 @@ export const widgetRegistry: Record<WidgetType, WidgetDefinition> = {
     minSize: { w: 3, h: 2 },
     icon: WIDGET_ICONS.alerts,
     color: WIDGET_COLORS.alerts,
-  },
-  stocks: {
-    type: 'stocks',
-    component: StockWidget,
-    defaultTitle: 'CLT Public Companies',
-    defaultSize: { w: 5, h: 4 },
-    minSize: { w: 3, h: 3 },
-    icon: WIDGET_ICONS.stocks,
-    color: WIDGET_COLORS.stocks,
   },
   news: {
     type: 'news',
