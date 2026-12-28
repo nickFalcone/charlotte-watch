@@ -43,13 +43,17 @@ export async function fetchTransitVehicles(
       else if (status === 'STOPPED_AT') currentStatus = 'STOPPED_AT';
       else if (status === 'IN_TRANSIT_TO') currentStatus = 'IN_TRANSIT_TO';
 
+      // Untrusted JSON: bearing is interpolated into the marker icon's HTML, so only keep numbers.
+      const bearing =
+        typeof pos.bearing === 'number' && Number.isFinite(pos.bearing) ? pos.bearing : undefined;
+
       return {
         id: entity.id,
         routeId: v.trip!.routeId!,
         label: v.vehicle?.label ?? entity.id,
         lat: pos.latitude,
         lng: pos.longitude,
-        bearing: pos.bearing,
+        bearing,
         speed: pos.speed,
         stopId: v.stopId,
         currentStatus,

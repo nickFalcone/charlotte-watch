@@ -46,6 +46,21 @@ describe('convertHereFlowToGeneric', () => {
     });
   });
 
+  describe('timestamp', () => {
+    it('uses the feed timestamp when it is valid', () => {
+      const alert = convertHereFlowToGeneric(makeFlow({ timestamp: '2026-02-13T12:00:00Z' }));
+      expect(alert!.updatedAt.toISOString()).toBe('2026-02-13T12:00:00.000Z');
+    });
+
+    it('falls back to the current time when the feed timestamp is unparsable', () => {
+      const before = Date.now();
+      const alert = convertHereFlowToGeneric(makeFlow({ timestamp: 'x' }));
+      const after = Date.now();
+      expect(alert!.updatedAt.getTime()).toBeGreaterThanOrEqual(before);
+      expect(alert!.updatedAt.getTime()).toBeLessThanOrEqual(after);
+    });
+  });
+
   describe('user-visible text', () => {
     it('includes route name in title', () => {
       const alert = convertHereFlowToGeneric(makeFlow({ routeName: 'I-85 South' }));

@@ -44,6 +44,39 @@ export const alertSources: AlertSourceDefinition[] = [
   hereFlowSource,
 ];
 
+// How long one source may take before it is reported as failed. Some sources chain two
+// upstream requests behind a single call, so this is longer than one request should need.
+const SOURCE_TIMEOUT_MS = 15_000;
+
+// Fetch one source, rejecting at the deadline so a stalled upstream cannot hold up the others.
+// Racing, rather than only aborting, matters: some sources catch the abort and return [],
+// which would report a timed-out source as connected with no alerts.
+async function fetchSourceWithDeadline(
+  source: AlertSourceDefinition,
+  signal?: AbortSignal
+): Promise<GenericAlert[]> {
+  const controller = new AbortController();
+  const cancel = () => controller.abort(signal?.reason);
+  if (signal?.aborted) cancel();
+  signal?.addEventListener('abort', cancel, { once: true });
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const deadline = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      const timeoutError = new Error(`No response within ${SOURCE_TIMEOUT_MS / 1000} seconds`);
+      reject(timeoutError);
+      controller.abort(timeoutError);
+    }, SOURCE_TIMEOUT_MS);
+  });
+
+  try {
+    return await Promise.race([source.fetch(controller.signal), deadline]);
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', cancel);
+  }
+}
+
 // Fetch all alerts from registered sources in parallel
 export async function fetchAllAlertsWithStatus(signal?: AbortSignal): Promise<AlertsResult> {
   const alerts: GenericAlert[] = [];
@@ -58,7 +91,7 @@ export async function fetchAllAlertsWithStatus(signal?: AbortSignal): Promise<Al
   const results = await Promise.allSettled(
     alertSources.map(async source => ({
       sourceId: source.id,
-      alerts: await source.fetch(signal),
+      alerts: await fetchSourceWithDeadline(source, signal),
     }))
   );
 

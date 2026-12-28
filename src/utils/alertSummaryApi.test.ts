@@ -84,6 +84,14 @@ describe('computeAlertsHash', () => {
     const hash = computeAlertsHash([makeAlert()]);
     expect(hash).toMatch(/^[0-9a-z]+$/);
   });
+
+  it('returns a stable hash instead of throwing when an alert has an invalid date', () => {
+    const alerts = [makeAlert({ id: 'a1' }), makeAlert({ id: 'b2', updatedAt: new Date('x') })];
+
+    const hash = computeAlertsHash(alerts);
+    expect(hash).toMatch(/^[0-9a-z]+$/);
+    expect(computeAlertsHash(alerts)).toBe(hash);
+  });
 });
 
 function makeNCDOTConstructionAlert(updatedAt: Date): GenericAlert {
@@ -346,5 +354,19 @@ describe('fetchAlertSummary', () => {
 
     expect(fetchMock).toHaveBeenCalledWith('/api/summarize-alerts', expect.any(Object));
     expect(result).toEqual(body);
+  });
+
+  it('still posts every alert when one has an invalid date', async () => {
+    const body = { summary: '- Test', hash: 'abc', generatedAt: '2026-02-04T17:00:00.000Z' };
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => body });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await fetchAlertSummary([makeAlert(), makeAlert({ updatedAt: new Date('x') })], 'abc');
+
+    const sent = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(sent.alerts.map((a: { updatedAt: string }) => a.updatedAt)).toEqual([
+      '2024-01-15T12:00:00.000Z',
+      '',
+    ]);
   });
 });

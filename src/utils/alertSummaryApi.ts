@@ -100,13 +100,7 @@ export function computeAlertsHash(alerts: GenericAlert[]): string {
   // Sort by ID for stable ordering; include all fields that affect summarization
   const sortedAlerts = [...alerts].sort((a, b) => a.id.localeCompare(b.id));
   const hashInput = sortedAlerts
-    .map(a => {
-      const updatedAt =
-        a.updatedAt instanceof Date
-          ? a.updatedAt.toISOString()
-          : new Date(a.updatedAt).toISOString();
-      return `${a.id}:${a.severity}:${a.title}:${a.summary}:${updatedAt}`;
-    })
+    .map(a => `${a.id}:${a.severity}:${a.title}:${a.summary}:${toIsoString(a.updatedAt)}`)
     .join('|');
 
   // Simple hash function (djb2)
@@ -130,8 +124,13 @@ function prepareAlertsForSummary(alerts: GenericAlert[]): AlertForSummary[] {
   return [...others.map(toAlertForSummary), ...(combinedPower ? [combinedPower] : [])];
 }
 
+/**
+ * Returns '' for an invalid date instead of throwing: computeAlertsHash runs during render,
+ * so one bad timestamp would otherwise take down the whole Alerts widget.
+ */
 function toIsoString(date: Date | string): string {
-  return date instanceof Date ? date.toISOString() : new Date(date).toISOString();
+  const d = date instanceof Date ? date : new Date(date);
+  return Number.isNaN(d.getTime()) ? '' : d.toISOString();
 }
 
 function toAlertForSummary(alert: GenericAlert): AlertForSummary {

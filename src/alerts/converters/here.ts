@@ -22,6 +22,12 @@ function num(v: number): number {
   return Number.isFinite(v) ? v : 0;
 }
 
+/** Parse the feed's timestamp. An unparsable one is treated like a missing one: current time. */
+function parseTimestamp(timestamp: string): Date {
+  const date = new Date(timestamp);
+  return Number.isNaN(date.getTime()) ? new Date() : date;
+}
+
 /**
  * Get human-readable congestion description. NaN-safe.
  */
@@ -62,7 +68,7 @@ export function convertHereFlowToGeneric(flow: HereRouteFlow): GenericAlert | nu
     description: getCongestionDescription(flow),
     instruction: 'Consider alternate routes to avoid delays.',
     affectedArea: `${flow.routeName}, Charlotte`,
-    updatedAt: new Date(flow.timestamp),
+    updatedAt: parseTimestamp(flow.timestamp),
     url: buildMapUrlIfValid(flow.centerLat, flow.centerLng),
     metadata: {
       source: 'here-flow',
