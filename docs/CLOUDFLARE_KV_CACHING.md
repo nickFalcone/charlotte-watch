@@ -69,7 +69,7 @@ CACHE: KVNamespace;
 |---|---|---|---|---|
 | `GET /api/duke-outages` | `functions/api/duke-outages.ts` | `alerts:duke` | 15 minutes (900s) | Single global key; includes detail enrichment |
 | `GET /api/here-flow` | `functions/api/here-flow.ts` | `alerts:here` | 30 minutes (1800s) | Read-only; refreshed every 15 minutes by `workers/cache-warmer.ts`. Single key (params are fixed by allowlist). Returns 503 on a miss |
-| `GET /api/faa-status` | `functions/api/faa-status.ts` | `alerts:faa` | 15 minutes (900s) | Returns XML (`Content-Type: application/xml`) |
+| `GET /api/faa-status` | `functions/api/faa-status.ts` | `alerts:faa` | 15 minutes (900s) | Returns XML text, served as `text/plain` with a sandbox CSP so browsers never render it |
 
 ### Not cached
 
